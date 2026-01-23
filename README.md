@@ -189,7 +189,7 @@ User B requests seat A1 (same time):
 2. Exception: "Seat A1 is currently being booked"
 ```
 
-## 📡 Kafka Message Flow
+## Kafka Message Flow
 
 ### Topics
 
@@ -229,6 +229,7 @@ Booking Service                    Payment Service
 ```
 
 ## 🗄️ Database Schema
+<img width="988" height="824" alt="Screenshot 2026-01-23 at 8 11 49 AM" src="https://github.com/user-attachments/assets/2452a005-00c9-4191-8f70-6a827fb4aa4a" />
 
 ### Core Entities
 
