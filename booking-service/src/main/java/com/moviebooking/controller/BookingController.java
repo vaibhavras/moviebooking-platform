@@ -11,12 +11,14 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * Interface for booking management REST API endpoints with documentation.
  */
 @Tag(name = "Booking Management", description = "APIs for managing movie ticket bookings")
+@RequestMapping("/api/v1/bookings")
 public interface BookingController {
     
     /**
