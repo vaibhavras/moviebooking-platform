@@ -9,7 +9,6 @@ CREATE TABLE IF NOT EXISTS movies (
     title VARCHAR(255) NOT NULL,
     description TEXT,
     duration_minutes INTEGER NOT NULL,
-    genre VARCHAR(100),
     language VARCHAR(50),
     rating VARCHAR(10),
     is_active BOOLEAN NOT NULL DEFAULT true,
@@ -57,11 +56,6 @@ CREATE TABLE IF NOT EXISTS shows (
     FOREIGN KEY (screen_id) REFERENCES screens(id) ON DELETE CASCADE
 );
 
--- Create indexes for shows
-CREATE INDEX IF NOT EXISTS idx_show_movie ON shows(movie_id);
-CREATE INDEX IF NOT EXISTS idx_show_screen ON shows(screen_id);
-CREATE INDEX IF NOT EXISTS idx_show_time ON shows(show_time);
-
 -- Seats table
 CREATE TABLE IF NOT EXISTS seats (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -76,9 +70,8 @@ CREATE TABLE IF NOT EXISTS seats (
     FOREIGN KEY (show_id) REFERENCES shows(id) ON DELETE CASCADE
 );
 
--- Create indexes for seats
+-- Create indexes for shows
 CREATE INDEX IF NOT EXISTS idx_seat_show ON seats(show_id);
-CREATE INDEX IF NOT EXISTS idx_seat_status ON seats(status);
 
 -- Bookings table
 CREATE TABLE IF NOT EXISTS bookings (
@@ -94,12 +87,6 @@ CREATE TABLE IF NOT EXISTS bookings (
     expires_at TIMESTAMP NULL,
     FOREIGN KEY (show_id) REFERENCES shows(id) ON DELETE CASCADE
 );
-
--- Create indexes for bookings
-CREATE INDEX IF NOT EXISTS idx_booking_user ON bookings(user_id);
-CREATE INDEX IF NOT EXISTS idx_booking_show ON bookings(show_id);
-CREATE INDEX IF NOT EXISTS idx_booking_status ON bookings(status);
-CREATE INDEX IF NOT EXISTS idx_booking_created ON bookings(created_at);
 
 -- Booking seats junction table
 CREATE TABLE IF NOT EXISTS booking_seats (
