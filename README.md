@@ -9,21 +9,21 @@ A microservices-based movie ticket booking platform built with Spring Boot, Spri
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                      API Gateway (8080)                     │
-│              Spring Cloud Gateway + Eureka                   │
+│              Spring Cloud Gateway + Eureka                  │
 └──────────────┬──────────────────────────────────────────────┘
                │
     ┌──────────┼──────────┬──────────┐
     │          │          │          │
-┌───▼───┐ ┌───▼───┐ ┌───▼───┐  ┌───▼───┐
-│ User  │ │Booking│ │ Admin │  │Payment│
-│Service│ │Service │ │Service│ │Service│
-│(8081) │ │(8082)  │ │(8083) │ │(8084) │
-└───────┘ └───┬───┘ └───────┘  └───┬───┘
-              │                   
-    ┌─────────┼─────────┐         
-    │         │         │         
-┌───▼───┐ ┌───▼───┐ ┌───▼───┐ 
-│MySQL  │ │ Redis │ │Kafka  │ 
+┌───▼───┐ ┌───▼───┐   ┌───▼───┐  ┌───▼───┐
+│ User  │ │Booking│   │ Admin │  │Payment│
+│Service│ │Service│   │Service│  │Service│
+│(8081) │ │(8082) │   │(8083) │  │(8084) │
+└───────┘ └───┬───┘   └───────┘  └───┬───┘
+              │                      |
+    ┌─────────┼─────────┐            |
+    │         │         │            |
+┌───▼───┐ ┌───▼───┐ ┌───▼───┐        |
+│MySQL  │ │ Redis │ │Kafka  │________|
 │(3306) │ │(6379) │ │(9092) │ 
 └───────┘ └───────┘ └───────┘ 
 ```
@@ -189,7 +189,7 @@ User B requests seat A1 (same time):
 2. Exception: "Seat A1 is currently being booked"
 ```
 
-## 📡 Kafka Message Flow
+## Kafka Message Flow
 
 ### Topics
 
@@ -229,6 +229,7 @@ Booking Service                    Payment Service
 ```
 
 ## 🗄️ Database Schema
+<img width="988" height="824" alt="Screenshot 2026-01-23 at 8 11 49 AM" src="https://github.com/user-attachments/assets/2452a005-00c9-4191-8f70-6a827fb4aa4a" />
 
 ### Core Entities
 
