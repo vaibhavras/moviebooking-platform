@@ -1,6 +1,6 @@
 # Movie Booking Platform
 
-A microservices-based movie ticket booking platform built with Spring Boot, Spring Cloud Gateway, Kafka, Redis, and MySQL.
+A microservices-based movie ticket booking platform built with Spring Boot, Spring Cloud Gateway, Kafka, Redis, and PostgreSQL.
 
 ## 🏗️ Architecture
 
@@ -9,23 +9,23 @@ A microservices-based movie ticket booking platform built with Spring Boot, Spri
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                      API Gateway (8080)                     │
-│              Spring Cloud Gateway + Eureka                  │
+│              Spring Cloud Gateway + Eureka                   │
 └──────────────┬──────────────────────────────────────────────┘
                │
     ┌──────────┼──────────┬──────────┐
     │          │          │          │
-┌───▼───┐ ┌───▼───┐   ┌───▼───┐  ┌───▼───┐
-│ User  │ │Booking│   │ Admin │  │Payment│
-│Service│ │Service│   │Service│  │Service│
-│(8081) │ │(8082) │   │(8083) │  │(8084) │
-└───────┘ └───┬───┘   └───────┘  └───┬───┘
-              │                      |
-    ┌─────────┼─────────┐            |
-    │         │         │            |
-┌───▼───┐ ┌───▼───┐ ┌───▼───┐        |
-│MySQL  │ │ Redis │ │Kafka  │________|
-│(3306) │ │(6379) │ │(9092) │ 
-└───────┘ └───────┘ └───────┘ 
+┌───▼───┐ ┌───▼───┐ ┌───▼───┐  ┌───▼───┐
+│ User  │ │Booking│ │ Admin │  │Payment│
+│Service│ │Service │ │Service│ │Service│
+│(8081) │ │(8082)  │ │(8083) │ │(8084) │
+└───────┘ └───┬───┘ └───────┘  └───┬───┘
+              │                   
+    ┌─────────┼─────────┐         
+    │         │         │         
+┌───▼───┐ ┌───▼───┐ ┌───▼───┐ 
+│Postgres│ │ Redis │ │Kafka  │ 
+│(5432)  │ │(6379) │ │(9092) │ 
+└────────┘ └───────┘ └───────┘ 
 ```
 
 ### Modules
@@ -47,7 +47,7 @@ A microservices-based movie ticket booking platform built with Spring Boot, Spri
 2. API Gateway → Booking Service (via Eureka)
    ↓
 3. Get Seat Availability
-   - Query MySQL for seats
+   - Query PostgreSQL for seats
    - Return real-time seat status
    ↓
 4. Create Booking
@@ -112,7 +112,7 @@ Client → API Gateway → Eureka → Service Instance
 - `KafkaConsumerService` - Consumes payment status updates
 
 **Technologies:**
-- MySQL for persistence
+- PostgreSQL for persistence
 - Redis for distributed locking
 - Kafka for async payment processing
 - Flyway for database migrations
@@ -189,7 +189,7 @@ User B requests seat A1 (same time):
 2. Exception: "Seat A1 is currently being booked"
 ```
 
-## Kafka Message Flow
+## 📡 Kafka Message Flow
 
 ### Topics
 
@@ -251,7 +251,7 @@ Booking Service                    Payment Service
 
 - Java 17+
 - Maven 3.8+
-- MySQL 8+
+- PostgreSQL 16+
 - Redis 7+
 - Kafka 3+
 - Docker (optional)
@@ -262,12 +262,13 @@ Booking Service                    Payment Service
 ```bash
 docker-compose up -d
 ```
+This starts PostgreSQL (port 5432), Redis, Zookeeper, and Kafka.
 
 **Option B: Manual Setup**
 ```bash
-# Start MySQL
-mysql -u root -p
-CREATE DATABASE moviebooking;
+# Start PostgreSQL
+createdb moviebooking
+# Or: psql -U postgres -c "CREATE DATABASE moviebooking;"
 
 # Start Redis
 redis-server
@@ -319,6 +320,15 @@ cd api-gateway
 mvn spring-boot:run
 # Port: 8080
 ```
+
+### Database (PostgreSQL)
+
+- **URL:** `jdbc:postgresql://localhost:5432/moviebooking`
+- **User / Password:** `postgres` / `postgres` (override via `DB_USERNAME`, `DB_PASSWORD`)
+- **Flyway:** Migrations run on startup from `booking-service/src/main/resources/db/migration/`
+  - **V1** – schema (movies, theaters, screens, shows, seats, bookings, booking_seats)
+  - **V2** – test data (4 movies, 2 theaters, 4 screens, 8 shows, 312 seats, 2 bookings)
+- **Dialect:** `PostgreSQLDialect`; **JPA `ddl-auto`:** `validate` (schema from Flyway only)
 
 ### Step 3: Verify Services
 
@@ -404,9 +414,9 @@ Content-Type: application/json
 ### Environment Variables
 
 ```bash
-# Database
-DB_USERNAME=root
-DB_PASSWORD=root
+# Database (PostgreSQL)
+DB_USERNAME=postgres
+DB_PASSWORD=postgres
 
 # Redis
 REDIS_HOST=localhost
@@ -468,7 +478,7 @@ The booking status will be automatically updated via Kafka when payment service 
 - **Spring Cloud Netflix Eureka** - Service Discovery
 - **Spring Kafka** - Message Queue
 - **Spring Data JPA** - Database Access
-- **MySQL** - Primary Database
+- **PostgreSQL** - Primary Database
 - **Redis** - Distributed Locking
 - **Flyway** - Database Migrations
 - **Maven** - Build Tool

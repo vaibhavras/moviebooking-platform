@@ -24,7 +24,7 @@ public class BookingControllerImpl implements BookingController {
     private final BookingService bookingService;
 
     @Override
-    public ResponseEntity<ShowSeatAvailabilityResponse> getSeatAvailability(@RequestParam Long showId) {
+    public ResponseEntity<ShowSeatAvailabilityResponse> getSeatAvailability(@RequestParam("showId") Long showId) {
         log.info("Request to get seat availability for show: {}", showId);
         return ResponseEntity.ok(bookingService.getSeatAvailability(showId));
     }

@@ -25,7 +25,7 @@
         <java.version>17</java.version>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
-        <lombok.version>1.18.30</lombok.version>
+        <lombok.version>1.18.38</lombok.version>
         <spring-cloud.version>2023.0.0</spring-cloud.version>
         <spring-boot.version>3.2.0</spring-boot.version>
     </properties>

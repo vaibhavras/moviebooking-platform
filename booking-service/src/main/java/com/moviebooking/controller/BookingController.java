@@ -33,7 +33,7 @@ public interface BookingController {
                      "Returns available, booked, and locked seat counts along with seat layout."
     )
     @GetMapping("/availability")
-    ResponseEntity<ShowSeatAvailabilityResponse> getSeatAvailability(@RequestParam Long showId);
+    ResponseEntity<ShowSeatAvailabilityResponse> getSeatAvailability(@RequestParam("showId") Long showId);
     
     /**
      * Create a new booking
