@@ -14,7 +14,7 @@ import com.moviebooking.repository.ShowRepository;
 import com.moviebooking.service.RedisService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -33,7 +33,6 @@ public class BookingHelperService {
     private final SeatRepository seatRepository;
     private final BookingRepository bookingRepository;
     private final RedisService redisService;
-    private final ModelMapper modelMapper;
 
     public Show findActiveShow(Long showId) {
         return showRepository.findByIdAndIsActiveTrue(showId)
@@ -131,7 +130,8 @@ public class BookingHelperService {
     }
 
     public BookingResponse buildBookingResponse(Booking booking) {
-        BookingResponse response = modelMapper.map(booking, BookingResponse.class);
+        BookingResponse response = new BookingResponse();
+        BeanUtils.copyProperties(booking, response);
         response.setBookingId(booking.getId());
         setShowDetails(response, booking.getShow());
         setSeatNumbers(response, booking);
